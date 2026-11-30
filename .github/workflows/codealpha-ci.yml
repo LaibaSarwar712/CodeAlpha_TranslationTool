@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "CodeAlpha_ObjectDetectionAndTracking/**"
+      - "CodeAlpha_AIMusicGeneration/**"
       - ".github/workflows/codealpha-ci.yml"
   pull_request:
     paths:
@@ -21,7 +22,7 @@ jobs:
           python-version: "3.11"
       - name: Compile all Python files
         run: |
-          python -m py_compile app.py CodeAlpha_ObjectDetectionAndTracking/app.py CodeAlpha_ObjectDetectionAndTracking/test_object_detection.py
+          python -m py_compile app.py CodeAlpha_ObjectDetectionAndTracking/app.py CodeAlpha_ObjectDetectionAndTracking/test_object_detection.py CodeAlpha_AIMusicGeneration/app.py CodeAlpha_AIMusicGeneration/music_generator.py CodeAlpha_AIMusicGeneration/test_music_generator.py
 
   object-detection-smoke-test:
     runs-on: ubuntu-latest
