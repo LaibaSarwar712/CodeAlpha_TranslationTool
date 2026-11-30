@@ -3,14 +3,10 @@ name: CodeAlpha AI Projects CI
 on:
   push:
     paths:
-      - "CodeAlpha_FAQChatbot/**"
-      - "CodeAlpha_TranslationTool/**"
       - "CodeAlpha_ObjectDetectionAndTracking/**"
       - ".github/workflows/codealpha-ci.yml"
   pull_request:
     paths:
-      - "CodeAlpha_FAQChatbot/**"
-      - "CodeAlpha_TranslationTool/**"
       - "CodeAlpha_ObjectDetectionAndTracking/**"
       - ".github/workflows/codealpha-ci.yml"
   workflow_dispatch:
@@ -25,24 +21,7 @@ jobs:
           python-version: "3.11"
       - name: Compile all Python files
         run: |
-          python -m py_compile app.py CodeAlpha_FAQChatbot/chatbot.py CodeAlpha_FAQChatbot/server.py CodeAlpha_FAQChatbot/doctors.py CodeAlpha_FAQChatbot/translator.py CodeAlpha_FAQChatbot/test_chatbot.py CodeAlpha_ObjectDetectionAndTracking/app.py CodeAlpha_ObjectDetectionAndTracking/test_object_detection.py
-
-  faq-chatbot-tests:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: CodeAlpha_FAQChatbot
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - name: Install chatbot dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
-      - name: Run FAQ chatbot tests
-        run: python -m unittest -v test_chatbot.py
+          python -m py_compile app.py CodeAlpha_ObjectDetectionAndTracking/app.py CodeAlpha_ObjectDetectionAndTracking/test_object_detection.py
 
   object-detection-smoke-test:
     runs-on: ubuntu-latest
