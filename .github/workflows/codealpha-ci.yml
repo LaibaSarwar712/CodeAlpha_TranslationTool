@@ -25,7 +25,7 @@ jobs:
           python-version: "3.11"
       - name: Compile all Python files
         run: |
-          python -m compileall -q CodeAlpha_FAQChatbot CodeAlpha_TranslationTool CodeAlpha_ObjectDetectionAndTracking
+          python -m py_compile app.py CodeAlpha_FAQChatbot/chatbot.py CodeAlpha_FAQChatbot/server.py CodeAlpha_FAQChatbot/doctors.py CodeAlpha_FAQChatbot/translator.py CodeAlpha_FAQChatbot/test_chatbot.py CodeAlpha_ObjectDetectionAndTracking/app.py CodeAlpha_ObjectDetectionAndTracking/test_object_detection.py
 
   faq-chatbot-tests:
     runs-on: ubuntu-latest
@@ -65,7 +65,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: CodeAlpha_TranslationTool
+        working-directory: .
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
