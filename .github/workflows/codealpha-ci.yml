@@ -57,3 +57,20 @@ jobs:
           pip install -r requirements.txt
       - name: Verify Streamlit application syntax
         run: python -m py_compile app.py
+
+  music-generator-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: CodeAlpha_AIMusicGeneration
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install music generator dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Run music generator unit tests
+        run: python -m unittest test_music_generator.py -v
