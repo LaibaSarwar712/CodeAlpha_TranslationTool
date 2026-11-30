@@ -1,35 +1,34 @@
-# CodeAlpha_TranslationTool
+# CodeAlpha Artificial Intelligence Internship Projects
 
-A simple language translation web app built for the **CodeAlpha AI Internship (Task 1)**.
+This repository contains three projects completed for the CodeAlpha Artificial Intelligence Internship. Each project has its own folder and setup instructions.
 
-## Features
-- Enter text and choose source and target language
-- Auto-detect source language
-- Translation using Google Translate (via `deep-translator`)
-- Copy button (built into the result box)
-- Text-to-Speech to listen to the translation (`gTTS`)
+## Project 1 — Language Translation Tool
+**Folder:** Root directory  
+A Streamlit application for translating text between languages, detecting the source language, and listening to translated text with text-to-speech.
 
-## Tech Stack
-Python, Streamlit, deep-translator, gTTS
+**Tech:** Python, Streamlit, deep-translator, gTTS  
+**Run:** Install the root requirements and launch with `streamlit run app.py`.
 
-## How to Run
-```bash
-git clone https://github.com/<your-username>/CodeAlpha_TranslationTool.git
-cd CodeAlpha_TranslationTool
-pip install -r requirements.txt
-streamlit run app.py
-```
+## Project 3 — AI Music Generation
+**Folder:** CodeAlpha_AIMusicGeneration  
+A text-to-music application using Meta MusicGen-small through the Hugging Face Inference API. Users can describe a genre, mood and instruments, preview generated audio, and download it.
 
-## How It Works
-1. User types text and picks languages.
-2. The text is sent to Google Translate through `deep-translator`.
-3. The translated text is shown on screen.
-4. gTTS converts the translated text into audio.
+**Tech:** Python, Streamlit, Hugging Face Inference API  
+**Run:** Follow the folder README. A Hugging Face token with Inference Providers access is required.
 
-## Screenshot
-<img width="994" height="517" alt="Screenshot1" src="https://github.com/user-attachments/assets/4a781303-6d92-434d-b1a6-bee1add0be84" />
-<img width="1002" height="518" alt="Screenshot2" src="https://github.com/user-attachments/assets/413ce2ed-c390-46de-b955-cb1048c83be7" />
-<img width="877" height="519" alt="Screenshot3" src="https://github.com/user-attachments/assets/3fb263fc-16cb-4293-a91d-fe91ba948d84" />
+## Project 4 — Object Detection and Tracking
+**Folder:** CodeAlpha_ObjectDetectionAndTracking  
+A computer-vision application using YOLOv8 for object detection in images and ByteTrack for tracking objects across video frames.
 
-## Author
+**Tech:** Python, Streamlit, Ultralytics YOLOv8, OpenCV, ByteTrack  
+**Run:** Install the folder requirements and launch with `streamlit run app.py`. The YOLOv8 nano weights are downloaded on first use.
+
+## Project 2 — FAQ Chatbot
+The FAQ chatbot is maintained in its own repository:
+[CodeAlpha_FAQChatbot](https://github.com/LaibaSarwar712/CodeAlpha_FAQChatbot)
+
+## Automated checks
+GitHub Actions checks Python syntax, installs project dependencies, runs YOLOv8/ByteTrack smoke tests, and runs unit tests for the FAQ chatbot and AI music generation.
+
+## Internship author
 Laiba Sarwar
